@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vidyavati | Aspiring Software Engineer</title>
+<meta name="description" content="Portfolio of Vidyavati, B.Tech Computer Science and Engineering student at REVA University, Bengaluru.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Nunito+Sans:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14213d;
+  --blue:#2457d6;
+  --blue-soft:#e8eefc;
+  --purple:#7c5cd6;
+  --purple-text:#5b3db8;
+  --purple-soft:#f1ecfb;
+  --bg:#ffffff;
+  --alt:#f6f8fe;
+  --text:#2b3550;
+  --muted:#5d6784;
+  --line:#dde4f5;
+  --head:'Sora',system-ui,sans-serif;
+  --body:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--body);color:var(--text);background:var(--bg);line-height:1.65;font-size:17px}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.2}
+h2{font-size:clamp(1.6rem,3vw,2.1rem);margin-bottom:10px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:32px}
+section{padding:84px 0}
+section:nth-of-type(even){background:var(--alt)}
+
+/* Nav */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--head);font-weight:700;color:var(--navy);text-decoration:none;font-size:1.1rem}
+.logo span{color:var(--purple)}
+nav ul{display:flex;gap:6px;list-style:none}
+nav a{display:block;padding:10px 12px;border-radius:8px;color:var(--text);text-decoration:none;font-weight:600;font-size:.95rem}
+nav a:hover,nav a[aria-current]{background:var(--blue-soft);color:var(--blue)}
+.burger{display:none;background:#fff;border:2px solid var(--line);font:inherit;font-weight:600;color:var(--blue);min-height:44px;padding:8px 16px;border-radius:10px;cursor:pointer}
+
+/* Hero */
+.hero{padding:72px 0 88px;background:linear-gradient(160deg,#f3f6ff 0%,#fff 55%,var(--purple-soft) 130%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hello{color:var(--purple-text);font-weight:600;margin-bottom:8px}
+.hero h1{font-size:clamp(2.4rem,6vw,3.8rem);letter-spacing:-.02em;margin-bottom:12px}
+.headline{font-family:var(--head);font-weight:600;font-size:clamp(1.05rem,2.2vw,1.3rem);color:var(--blue);margin-bottom:18px}
+.hero p{color:var(--muted);max-width:52ch;margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--blue);transition:background .2s,color .2s}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:#1b44ad;border-color:#1b44ad}
+.btn.ghost{color:var(--blue);background:#fff}
+.btn.ghost:hover{background:var(--blue-soft)}
+.code{background:var(--navy);color:#dfe6ff;border-radius:16px;padding:22px 24px;font-family:var(--mono);font-size:.88rem;line-height:1.8;box-shadow:0 18px 40px rgba(36,87,214,.18);overflow-x:auto}
+.code .dots{display:flex;gap:7px;margin-bottom:14px}
+.code .dots i{width:11px;height:11px;border-radius:50%;background:#4a5a8a}
+.code .k{color:#b9a4f5}.code .s{color:#8fd3ff}.code .c{color:#7f8db8}
+.code pre{font:inherit;white-space:pre}
+
+/* Cards & grids */
+.grid{display:grid;gap:20px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.97rem}
+.card .btn{margin-top:18px;padding:11px 18px;font-size:.95rem}
+.project{position:relative;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s,border-color .25s}
+.project::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--blue),var(--purple));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.project:hover,.project:focus-within{transform:translateY(-4px);border-color:#c5d3f6;box-shadow:0 14px 28px rgba(36,87,214,.12)}
+.project:hover::before,.project:focus-within::before{transform:scaleX(1)}
+.project p{margin-bottom:20px}
+.project .btn{margin-top:auto;align-self:flex-start}
+.project:hover .btn{background:var(--blue);color:#fff}
+.activity .tag{margin-bottom:12px}
+.tag{display:inline-block;font-size:.8rem;font-weight:600;color:var(--purple-text);background:var(--purple-soft);padding:3px 10px;border-radius:99px;margin-bottom:12px}
+
+/* About */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.about p+p{margin-top:14px}
+.learning{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.learning li{background:var(--blue-soft);color:var(--blue);padding:8px 16px;border-radius:99px;font-weight:600;font-size:.95rem}
+.about h3{margin-bottom:14px;font-size:1.05rem}
+
+/* Education */
+.edu{display:flex;gap:22px;align-items:flex-start}
+.edu .mark{flex:none;width:56px;height:56px;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:700}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px;color:var(--muted);font-size:.97rem}
+.facts b{color:var(--navy)}
+
+/* Skills */
+.skills{display:flex;flex-wrap:wrap;gap:12px;list-style:none}
+.skills li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--purple);padding:12px 22px;border-radius:10px;font-family:var(--head);font-weight:600;color:var(--navy);font-size:.98rem}
+
+/* Certs */
+.soon{display:inline-block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--purple);border-radius:10px;padding:14px 22px;color:var(--muted);font-weight:600}
+
+/* Profiles */
+.profile{display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.profile:hover{border-color:var(--blue);transform:translateY(-3px)}
+.profile h3{margin-bottom:4px}
+.profile span{color:var(--blue);font-weight:600;font-size:.92rem}
+
+/* Contact */
+.contact{max-width:560px}
+.placeholder{display:inline-block;margin:6px 0 18px;padding:10px 16px;border:2px dashed var(--purple);border-radius:10px;font-family:var(--mono);font-size:.92rem;color:var(--purple-text);background:var(--purple-soft)}
+
+.email{display:inline-block;margin:6px 0 18px;padding:10px 16px;border:2px solid var(--purple);border-radius:10px;font-family:var(--mono);font-size:.92rem;color:var(--purple-text);background:var(--purple-soft);text-decoration:none;overflow-wrap:anywhere;transition:background .2s,color .2s}
+.email:hover{background:var(--purple-text);color:#fff;border-color:var(--purple-text)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;text-align:center}
+
+@media (max-width:860px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media (max-width:900px){
+  .js .burger{display:block}
+  nav{position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 20px rgba(20,33,61,.08)}
+  .js nav{display:none}
+  .js nav.open{display:block}
+  nav ul{flex-direction:column;padding:10px 22px 16px}
+}
+@media (max-width:680px){
+  .g3,.g2{grid-template-columns:1fr}
+  .edu{flex-direction:column}
+  body{font-size:16px}
+}
+@media (max-width:440px){
+  .wrap{padding:0 18px}
+  .hero{padding:48px 0 60px}
+  .code{font-size:.78rem;padding:18px}
+  .btns{flex-direction:column}
+  .btns .btn{text-align:center}
+  .card{padding:22px}
+}
+.skip{position:absolute;left:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;z-index:30;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+footer a{color:var(--blue);font-weight:600}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.project:hover,.project:focus-within{transform:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home">Vidyavati<span>.</span></a>
+    <button class="burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#profiles">Profiles</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1>Vidyavati</h1>
+      <p class="headline">Aspiring Software Engineer | CSE Student</p>
+      <p>I'm a Computer Science and Engineering student at REVA University, Bengaluru. I enjoy solving problems with code and I'm building my skills in Java, Python, C, SQL and data structures and algorithms.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="code" aria-hidden="true">
+      <div class="dots"><i></i><i></i><i></i></div>
+<pre><span class="k">class</span> Vidyavati:
+    role    = <span class="s">"Aspiring Software Engineer"</span>
+    course  = <span class="s">"B.Tech CSE"</span>
+    college = <span class="s">"REVA University"</span>
+    learning = [<span class="s">"Java"</span>, <span class="s">"Python"</span>,
+                <span class="s">"C"</span>, <span class="s">"SQL"</span>, <span class="s">"DSA"</span>]</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <h2 id="about-title">About me</h2>
+    <div class="about">
+      <div>
+        <p>I'm a coding and problem-solving enthusiast. I like breaking a problem into small steps, writing a solution, and improving it until it works well.</p>
+        <p>Right now I'm learning by practising: writing programs, solving coding problems and keeping my work on GitHub. I'm looking for internship and placement opportunities where I can learn from a team and contribute.</p>
+      </div>
+      <div>
+        <h3>Currently learning</h3>
+        <ul class="learning">
+          <li>Java</li><li>Python</li><li>C</li><li>SQL</li><li>Data Structures &amp; Algorithms</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" aria-labelledby="education-title">
+  <div class="wrap">
+    <h2 id="education-title">Education</h2>
+    <div class="card edu">
+      <div class="mark" aria-hidden="true">CSE</div>
+      <div>
+        <h3>B.Tech in Computer Science and Engineering</h3>
+        <p>REVA University, Bengaluru</p>
+        <div class="facts">
+          <span><b>Year:</b> 2nd Year</span>
+          <span><b>Semester:</b> 3rd Semester</span>
+          <span><b>Expected graduation:</b> 2028</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" aria-labelledby="skills-title">
+  <div class="wrap">
+    <h2 id="skills-title">Skills</h2>
+    <p class="lead">The languages and tools I use while learning and building.</p>
+    <ul class="skills">
+      <li>C</li><li>Python</li><li>Java</li><li>SQL</li><li>Git</li><li>GitHub</li><li>Problem-solving</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" aria-labelledby="projects-title">
+  <div class="wrap">
+    <h2 id="projects-title">Projects</h2>
+    <p class="lead">Public repositories where I practise and document my learning.</p>
+    <div class="grid g3">
+      <article class="card project">
+        <span class="tag">Problem solving</span>
+        <h3>LeetCode Solutions</h3>
+        <p>My solutions to LeetCode problems, written while practising data structures and algorithms.</p>
+        <a class="btn ghost" href="https://github.com/Vidyavati101/leetcode-solutions" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </article>
+      <article class="card project">
+        <span class="tag">Java</span>
+        <h3>HackerRank Java Solutions</h3>
+        <p>Java solutions to HackerRank challenges from my 3rd semester.</p>
+        <a class="btn ghost" href="https://github.com/Vidyavati101/HackerRank-3rdSem-Portfolio" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </article>
+      <article class="card project">
+        <span class="tag">Learning log</span>
+        <h3>My Dev Journey</h3>
+        <p>A repository that documents my progress and learning as a developer.</p>
+        <a class="btn ghost" href="https://github.com/Vidyavati101/my-dev-journey" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMIC ACTIVITIES -->
+<section id="activities" aria-labelledby="activities-title">
+  <div class="wrap">
+    <h2 id="activities-title">Academic Activities</h2>
+    <p class="lead">Hands-on activities from my coursework.</p>
+    <div class="grid g3">
+      <article class="card activity">
+        <span class="tag">Activity 1</span>
+        <h3>C/C++ Development Environment Setup</h3>
+        <p>Set up a C/C++ development environment using VS Code and GCC. Successfully compiled and executed a Hello World program.</p>
+      </article>
+      <article class="card activity">
+        <span class="tag">Activity 2</span>
+        <h3>My Dev Journey</h3>
+        <p>A GitHub repository documenting my development journey.</p>
+        <a class="btn ghost" href="https://github.com/Vidyavati101/my-dev-journey" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </article>
+      <article class="card activity">
+        <span class="tag">Activity 3</span>
+        <h3>GitHub Fundamentals</h3>
+        <p>Created a GitHub repository and worked with README files.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" aria-labelledby="certifications-title">
+  <div class="wrap">
+    <h2 id="certifications-title">Certifications</h2>
+    <p class="soon">Certificates will be added soon.</p>
+  </div>
+</section>
+
+<!-- PROFILES -->
+<section id="profiles" aria-labelledby="profiles-title">
+  <div class="wrap">
+    <h2 id="profiles-title">Profiles</h2>
+    <p class="lead">Find me and my work online.</p>
+    <div class="grid g3">
+      <a class="card profile" href="https://www.linkedin.com/in/vidyavati-s-286477392/" target="_blank" rel="noopener noreferrer">
+        <h3>LinkedIn</h3><p>Connect with me professionally.</p><span>Open profile</span>
+      </a>
+      <a class="card profile" href="https://github.com/Vidyavati101" target="_blank" rel="noopener noreferrer">
+        <h3>GitHub</h3><p>Browse my code and repositories.</p><span>Open profile</span>
+      </a>
+      <a class="card profile" href="https://www.hackerrank.com/profile/vidyavatisamdade" target="_blank" rel="noopener noreferrer">
+        <h3>HackerRank</h3><p>See my coding practice.</p><span>Open profile</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact">
+    <h2 id="contact-title">Contact</h2>
+    <p class="lead">I'm open to internship and placement opportunities. Send me a message or reach out on LinkedIn.</p>
+    <p>Email:</p>
+    <a class="email" href="mailto:vidyavatisamdade@gmail.com">vidyavatisamdade@gmail.com</a>
+    <div class="btns">
+      <a class="btn primary" href="https://www.linkedin.com/in/vidyavati-s-286477392/" target="_blank" rel="noopener noreferrer">Message on LinkedIn</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr">2026</span> Vidyavati. &nbsp;<a href="#home">Back to top</a></div>
+</footer>
+<script>
+(function(){
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+  function setOpen(o){nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',String(o));}
+  btn.addEventListener('click',function(){setOpen(!nav.classList.contains('open'));});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A')setOpen(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setOpen(false);btn.focus();}});
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(!en.isIntersecting)return;
+      links.forEach(function(a){if(a.getAttribute('href')==='#'+en.target.id)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});
+    });},{rootMargin:'-40% 0px -55% 0px'});
+    links.forEach(function(a){var t=document.querySelector(a.getAttribute('href'));if(t)io.observe(t);});
+  }
+})();
+</script>
+</body>
+</html>
